@@ -11,33 +11,33 @@ documents = [
     "Employees receive their salary on the first day of every month."
 ]
 
-# Generate document embeddings
 document_embeddings = model.encode(
     documents,
     normalize_embeddings=True
 )
 
-# User question
-query = input("Ask a question: ")
+while True:
 
-# Generate query embedding
-query_embedding = model.encode(
-    query,
-    normalize_embeddings=True
-)
+    query = input("\nAsk a question (or type exit): ")
 
-# Calculate cosine similarity
-similarities = np.dot(
-    document_embeddings,
-    query_embedding
-)
+    if query.lower() == "exit":
+        break
 
-# Sort documents by similarity
-ranked_indices = np.argsort(similarities)[::-1]
+    query_embedding = model.encode(
+        query,
+        normalize_embeddings=True
+    )
 
-print("\nTop 3 relevant documents:\n")
+    similarities = np.dot(
+        document_embeddings,
+        query_embedding
+    )
 
-for i in ranked_indices[:3]:
-    print("Document:", documents[i])
-    print("Similarity:", round(float(similarities[i]), 4))
-    print()
+    ranked_indices = np.argsort(similarities)[::-1]
+
+    print("\nTop 3 relevant documents:\n")
+
+    for i in ranked_indices[:3]:
+        print("Document:", documents[i])
+        print("Similarity:", round(float(similarities[i]), 4))
+        print()
