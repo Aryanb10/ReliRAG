@@ -1,5 +1,36 @@
+﻿# Virtual environments
 venv/
+.venv/
+
+# Python cache
 __pycache__/
-.env
 *.pyc
+*.pyo
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDE configuration
 .vscode/
+.idea/
+
+# Local documents
+data/*
+!data/.gitkeep
+
+# Vector databases
+chroma_db/
+chroma_storage/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Testing cache
+.pytest_cache/
+
+# Operating system files
+.DS_Store
+Thumbs.db
